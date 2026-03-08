@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线体验 - 模型推理服务 - 国信数算控制台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .playground-container {
+            display: flex;
+            height: calc(100vh - 140px);
+            background: var(--bg-white);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .settings-panel {
+            width: 300px;
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            background: var(--bg-white);
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--border-color);
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .slider-value {
+            min-width: 40px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chat-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-text {
+            padding: 6px 12px;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-text:hover {
+            background: rgba(24, 144, 255, 0.1);
+            color: var(--primary-color);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f5f7fa;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .message.assistant .message-avatar {
+            background: rgba(82, 196, 26, 0.1);
+            color: var(--success-color);
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .message.user .message-content {
+            background: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant .message-content {
+            background: var(--bg-white);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .message.user .message-time {
+            text-align: right;
+        }
+
+        .chat-input-area {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-white);
+        }
+
+        .input-container {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            resize: none;
+            min-height: 48px;
+            max-height: 120px;
+            background: var(--bg-white);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .send-btn:disabled {
+            background: var(--border-color);
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 12px 16px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-message h3 {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .welcome-message p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .quick-prompts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .quick-prompt {
+            padding: 8px 16px;
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-prompt:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>国信数算</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-server"></i>
+                    <span>算力资源管理</span>
+                </a>
+                <a href="training.html" class="nav-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>模型训练</span>
+                </a>
+                <a href="repository.html" class="nav-item">
+                    <i class="fas fa-cube"></i>
+                    <span>模型仓库管理</span>
+                </a>
+                <a href="inference.html" class="nav-item active">
+                    <i class="fas fa-rocket"></i>
+                    <span>模型推理服务</span>
+                </a>
+                <a href="app-store.html" class="nav-item">
+                    <i class="fas fa-store"></i>
+                    <span>应用商店</span>
+                </a>
+                <a href="team.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>团队协作与权限</span>
+                </a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <a href="#" class="nav-link">文档</a>
+            <a href="#" class="nav-link">费用</a>
+            <a href="#" class="nav-link">工单</a>
+            <div class="nav-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">欢迎回来！</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-title">模型推理服务</div>
+            </div>
+
+            <div class="sidebar-section">
+                <a href="inference.html" class="menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>服务概览</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">服务管理</div>
+                <a href="inference-services.html" class="menu-item">
+                    <i class="fas fa-rocket"></i>
+                    <span>推理服务</span>
+                </a>
+                <a href="inference-api.html" class="menu-item">
+                    <i class="fas fa-key"></i>
+                    <span>API 管理</span>
+                </a>
+                <a href="inference-monitor.html" class="menu-item">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>服务监控</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">体验中心</div>
+                <a href="inference-playground.html" class="menu-item active">
+                    <i class="fas fa-comments"></i>
+                    <span>在线体验</span>
+                </a>
+                <a href="inference-debug.html" class="menu-item">
+                    <i class="fas fa-terminal"></i>
+                    <span>API 调试</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <div class="page-header">
+                <div class="header-title">
+                    <h2>在线体验</h2>
+                    <p>与模型进行实时对话，测试推理效果</p>
+                </div>
+            </div>
+
+            <div class="playground-container">
+                <!-- 设置面板 -->
+                <div class="settings-panel">
+                    <h3 class="panel-title">模型设置</h3>
+
+                    <div class="form-group">
+                        <label class="form-label">选择模型</label>
+                        <select class="form-select">
+                            <option>Qwen2.5-72B-Instruct</option>
+                            <option>GLM-4-9B-Chat</option>
+                            <option>DeepSeek-R1-Distill-Qwen-32B</option>
+                            <option>Llama-3.1-70B-Instruct</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">系统提示词</label>
+                        <textarea class="form-input" rows="3" placeholder="输入系统提示词...">你是一个 helpful 的 AI 助手。</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Temperature</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" min="0" max="2" step="0.1" value="0.7">
+                            <span class="slider-value">0.7</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Max Tokens</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" min="100" max="8192" step="100" value="2048">
+                            <span class="slider-value">2048</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Top P</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" min="0" max="1" step="0.1" value="0.9">
+                            <span class="slider-value">0.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 聊天区域 -->
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-title"><i class="fas fa-robot"></i> Qwen2.5-72B-Instruct</div>
+                        <div class="chat-actions">
+                            <button class="btn-text"><i class="fas fa-trash"></i> 清空对话</button>
+                            <button class="btn-text"><i class="fas fa-download"></i> 导出</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages">
+                        <div class="message assistant">
+                            <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                            <div>
+                                <div class="message-content">
+                                    你好！我是 Qwen2.5，一个 AI 助手。有什么我可以帮助你的吗？
+                                </div>
+                                <div class="message-time">10:30</div>
+                            </div>
+                        </div>
+
+                        <div class="message user">
+                            <div class="message-avatar"><i class="fas fa-user"></i></div>
+                            <div>
+                                <div class="message-content">
+                                    请帮我写一段 Python 代码，实现快速排序算法。
+                                </div>
+                                <div class="message-time">10:31</div>
+                            </div>
+                        </div>
+
+                        <div class="message assistant">
+                            <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                            <div>
+                                <div class="message-content">
+                                    当然！以下是一个 Python 实现的快速排序算法：
+
+<pre style="background: #f0f0f0; padding: 10px; border-radius: 4px; margin-top: 8px;">def quicksort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quicksort(left) + middle + quicksort(right)
+
+# 测试
+arr = [3, 6, 8, 10, 1, 2, 1]
+print(quicksort(arr))  # [1, 1, 2, 3, 6, 8, 10]</pre>
+                                </div>
+                                <div class="message-time">10:31</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-container">
+                            <div class="input-wrapper">
+                                <textarea class="chat-input" rows="1" placeholder="输入消息..."></textarea>
+                            </div>
+                            <button class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 右侧悬浮工具栏 -->
+    <div class="floating-toolbar">
+        <div class="tool-item">
+            <i class="fas fa-question-circle"></i>
+            <span>帮助</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-book"></i>
+            <span>文档</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-comment-dots"></i>
+            <span>反馈</span>
+        </div>
+    </div>
+</body>
+</html>

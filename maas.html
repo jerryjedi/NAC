@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大模型服务 - 国信数算控制台</title>
+    <link rel="stylesheet" href="maas-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>国信数算</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-brain"></i>
+                    <span>模型训练</span>
+                </a>
+                <div class="region-selector">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>上海一区（昇腾）</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <a href="market.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>算力市场</span>
+                </a>
+                <a href="maas.html" class="nav-item active hot">
+                    <i class="fas fa-robot"></i>
+                    <span>大模型服务</span>
+                    <span class="hot-tag">HOT</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-code"></i>
+                    <span>AI 应用开发平台（公测）</span>
+                </a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <a href="#" class="nav-link">文档</a>
+            <a href="#" class="nav-link">费用</a>
+            <a href="#" class="nav-link">工单</a>
+            <div class="nav-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">欢迎回来！ 14782580299</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>大模型服务</h3>
+            </div>
+
+            <div class="sidebar-section">
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-bolt"></i>
+                    <span>在线推理服务</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">体验中心</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-comments"></i>
+                    <span>文本对话</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">账户信息</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-key"></i>
+                    <span>API 密钥管理</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>用量统计</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-tag"></i>
+                    <span>模型费率</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 页面标题 -->
+            <div class="page-header">
+                <div class="header-title">
+                    <h2>大模型服务</h2>
+                    <p>平台提供模型调用服务，根据实际调用量计费，可先创建 API 密钥，使用在线体验功能，也可通过 openAPI 调用接口服务。</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-api">
+                        <i class="fas fa-key"></i>
+                        API 密钥管理
+                    </button>
+                    <button class="btn-guide">
+                        <i class="fas fa-book"></i>
+                        使用指南
+                    </button>
+                </div>
+            </div>
+
+            <!-- 统计卡片 -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">可用模型</span>
+                        <span class="stat-value">30</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">今日调用</span>
+                        <span class="stat-value">12,580</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">今日消费</span>
+                        <span class="stat-value">¥ 256.80</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">平均响应</span>
+                        <span class="stat-value">245ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="filter-tags">
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>全部</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>文生文</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>文生图</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>文生视频</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>图生视频</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>语音</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>嵌入</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>重排序</span>
+                    </label>
+                    <label class="tag-checkbox active">
+                        <input type="checkbox" checked>
+                        <i class="fas fa-check"></i>
+                        <span>多模态</span>
+                    </label>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="输入关键字搜索模型（共 30 个）">
+                    <button class="btn-refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 模型列表 -->
+            <div class="model-list">
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>MiniMax-M2.5</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag context">196k</span>
+                                <span class="tag new">上新</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">M2.5 是经强化学习训练的 SOTA 基础模型，在代码编写、智能体工具使用与搜索、办公任务中展现卓越生产力。其擅长复杂任务分解，执行速度较前代提升 37%。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            MiniMax
+                        </span>
+                        <span class="model-date">2026-02-14 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <span class="logo-text">K</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>Kimi-K2.5</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag context">256K</span>
+                                <span class="tag new">上新</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">kimi-k2.5 是 Kimi 迄今最全能的模型，原生的多模态架构设计，同时支持视觉与文本输入、思考与非思考模式、对话与 Agent 任务，模型上下文长度 256k，支持长思考擅长深度推理。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            Moonshot
+                        </span>
+                        <span class="model-date">2026-01-29 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <span class="logo-text">G</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>GLM-5</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag new">上新</span>
+                                <span class="tag context">200K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">GLM-5 是智谱 AI 的新一代旗舰级基础模型，专为智能体工程设计，支持超长上下文与结构化输出，在复杂系统工程与远程智能体任务中提供可靠生产力，兼顾推理、代码生成与自动化执行能力，适用于多样化业务场景。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            智谱
+                        </span>
+                        <span class="model-date">2026-02-12 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <span class="logo-text">Q</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>Qwen3.5-397B-A17B</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag context">128K</span>
+                                <span class="tag new">上新</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">Qwen3.5系列397B-A17B原生视觉语言模型，基于混合架构设计，融合了线性注意力机制与稀疏混合专家模型，实现了更高的推理效率。在语言理解、逻辑推理、代码生成、智能体任务、图像理解、视频理解、图形用户界面（GUI）等多种任务中，均展现出与当前顶尖前沿模型相媲美的卓越性能。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            通义千问
+                        </span>
+                        <span class="model-date">2026-02-16 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>DeepSeek-V3</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag upgrade">0324 升级版</span>
+                                <span class="tag context">128K</span>
+                                <span class="tag params">685B</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">DeepSeek-V3 是一款拥有 6710 亿参数的混合专家（MoE）语言模型，采用多头潜在注意力（MLA）和 DeepSeekMoE 架构，结合无辅助损失的负载平衡策略，优化推理和训练效率。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            DeepSeek
+                        </span>
+                        <span class="model-date">2025-02-10 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>DeepSeek-R1</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag upgrade">0528 升级版</span>
+                                <span class="tag params">671B</span>
+                                <span class="tag context">128K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">DeepSeek-R1 671B 是一款强化学习（RL）驱动的推理模型，解决了模型中的重复性和可读性问题。DeepSeek-R1 引入了冷启动数据，进一步优化了推理性能。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            DeepSeek
+                        </span>
+                        <span class="model-date">2025-02-07 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
+                            <i class="fas fa-sort-amount-down"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>bge-reranker-v2-m3</h4>
+                                <span class="tag capability">重排序</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">bge-reranker-v2-m3是由智源研究院研发的轻量级轻量级重排序模型，支持多语言，与 embedding 模型不同，reranker 使用问题和文档作为输入，直接输出相似度而不是 embedding。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            BAAI
+                        </span>
+                        <span class="model-date">2025-02-05 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);">
+                            <span class="logo-text">M</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>MiMo-V2-Flash</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag context">256K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">MiMo-V2-Flash 是一个混合专家（MoE）语言模型，总参数为 309B，激活参数为 15B。它专为高速推理和代理工作流设计，采用了一种新颖的混合注意力架构和多令牌预测（MTP）。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            Xiaomi
+                        </span>
+                        <span class="model-date">2026-01-23 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                            <span class="logo-text">L</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>LongCat-Flash-Chat</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag context">128K</span>
+                                <span class="tag new">上新</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">LongCat-Flash是一个强大的高效语言模型，总参数量为 5600 亿，采用创新的专家混合（MoE）架构。该模型结合了动态计算机制，根据上下文需求激活 186 亿至 313 亿个参数。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            美团-龙猫
+                        </span>
+                        <span class="model-date">2026-01-23 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">
+                            <span class="logo-text">Q</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>Qwen3-235B-A22B</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag context">128K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">Qwen3 是 Qwen 系列中最新一代大型语言模型，提供全面的密集模型和混合专家 (MoE) 模型。Qwen3 基于丰富的训练经验，在推理、指令遵循、代理能力和多语言支持方面取得了突破性进展。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            通义千问
+                        </span>
+                        <span class="model-date">2025-11-18 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>Stable Diffusion XL</h4>
+                                <span class="tag capability">文生图</span>
+                                <span class="tag new">热门</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">Stable Diffusion XL 是 Stability AI 推出的最新文本到图像生成模型，能够生成高质量、高分辨率的图像。支持多种艺术风格和详细的图像描述，适用于创意设计、广告制作等场景。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            Stability AI
+                        </span>
+                        <span class="model-date">2025-08-15 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>Whisper-Large-V3</h4>
+                                <span class="tag capability">语音</span>
+                                <span class="tag context">多语言</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">Whisper Large V3 是 OpenAI 推出的多语言语音识别模型，支持 99 种语言的语音转文本。具有出色的准确率和鲁棒性，支持语音翻译、语音活动检测等功能。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            OpenAI
+                        </span>
+                        <span class="model-date">2025-06-20 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <span class="logo-text">E</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>Embedding-V3-Large</h4>
+                                <span class="tag capability">嵌入</span>
+                                <span class="tag context">3072维</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">最新的文本嵌入模型，提供 3072 维的嵌入向量，在 MTEB 排行榜上表现优异。适用于语义搜索、文本分类、聚类分析等 NLP 任务，支持多语言和长文本处理。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            OpenAI
+                        </span>
+                        <span class="model-date">2025-09-10 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                            <i class="fas fa-closed-captioning"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>GLM-4V-9B</h4>
+                                <span class="tag capability">多模态</span>
+                                <span class="tag new">视觉</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">GLM-4V-9B 是智谱 AI 开源的多模态大模型，具备强大的图像理解能力。支持图文对话、图像描述、视觉问答等多种任务，在多个视觉-语言基准测试中表现优异。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            智谱
+                        </span>
+                        <span class="model-date">2025-07-25 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>CogVideoX-5B</h4>
+                                <span class="tag capability">文生视频</span>
+                                <span class="tag new">尝鲜</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">CogVideoX-5B 是智谱 AI 推出的开源文本到视频生成模型，能够根据文本描述生成高质量视频。支持多种视频风格和时长控制，为内容创作者提供强大的视频生成能力。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            智谱
+                        </span>
+                        <span class="model-date">2025-10-08 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>CodeLlama-70B</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag upgrade">编程专用</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">CodeLlama 70B 是 Meta 推出的专业代码生成模型，支持超过 20 种编程语言。在代码补全、代码解释、代码重构等任务上表现出色，是开发者的得力助手。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            Meta
+                        </span>
+                        <span class="model-date">2025-04-12 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>Text-Reranker-v2</h4>
+                                <span class="tag capability">重排序</span>
+                                <span class="tag context">8K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">专业的文本重排序模型，用于优化检索结果的相关性排序。配合嵌入模型使用，可显著提升 RAG 系统的检索质量，支持多语言和长文档处理。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            Cohere
+                        </span>
+                        <span class="model-date">2025-05-18 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>MusicGen-Large</h4>
+                                <span class="tag capability">语音</span>
+                                <span class="tag new">音乐生成</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">MusicGen 是 Meta 推出的文本到音乐生成模型，能够根据文本描述生成高质量音乐。支持多种音乐风格和乐器，可生成长达数分钟的音乐作品。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            Meta
+                        </span>
+                        <span class="model-date">2025-03-22 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <span class="logo-text">B</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>BGE-M3-Embedding</h4>
+                                <span class="tag capability">嵌入</span>
+                                <span class="tag context">多语言</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">BGE-M3 是由智源研究院研发的通用向量模型，集多语言、多粒度、多功能于一体的语义向量模型。支持超过 100 种语言，适用于搜索、RAG 等多种场景。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            BAAI
+                        </span>
+                        <span class="model-date">2025-02-05 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <span class="logo-text">E</span>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>ERNIE-4.5-Turbo</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag context">128K</span>
+                                <span class="tag new">上新</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">文心大模型4.5是百度自主研发的新一代原生多模态基础大模型，通过多个模态联合建模实现协同优化，多模态理解能力优秀，具备更精进的语言能力。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            百度
+                        </span>
+                        <span class="model-date">2025-06-30 发布</span>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <div class="model-header">
+                        <div class="model-icon" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="model-info">
+                            <div class="model-title">
+                                <h4>QwQ-32B-Preview</h4>
+                                <span class="tag capability">文生文</span>
+                                <span class="tag upgrade">推理模型</span>
+                                <span class="tag context">32K</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="model-desc">QwQ 是 Qwen 系列的推理模型。与传统的指令调优模型相比，QwQ 具备思考和推理的能力，可以实现显著增强的性能，尤其是在解决难题方面。</p>
+                    <div class="model-footer">
+                        <span class="model-provider">
+                            <i class="fas fa-building"></i>
+                            通义千问
+                        </span>
+                        <span class="model-date">2025-02-06 发布</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 右侧悬浮工具栏 -->
+    <div class="floating-toolbar">
+        <div class="tool-item">
+            <i class="fas fa-question-circle"></i>
+            <span>帮助</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-comments"></i>
+            <span>咨询</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-comment-dots"></i>
+            <span>反馈</span>
+        </div>
+        <div class="tool-item">
+            <i class="fab fa-weixin"></i>
+            <span>微信</span>
+        </div>
+    </div>
+
+    <script>
+        // 标签选择交互
+        document.querySelectorAll('.tag-checkbox').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const checkbox = this.querySelector('input');
+                checkbox.checked = this.classList.contains('active');
+            });
+        });
+    </script>
+</body>
+</html>

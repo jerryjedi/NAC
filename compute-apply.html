@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>算力申请 - 国信数算控制台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="compute-apply.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>国信数算</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-server"></i>
+                    <span>算力资源管理</span>
+                </a>
+                <a href="training.html" class="nav-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>模型训练</span>
+                </a>
+                <a href="repository.html" class="nav-item">
+                    <i class="fas fa-cube"></i>
+                    <span>模型仓库管理</span>
+                </a>
+                <a href="inference.html" class="nav-item">
+                    <i class="fas fa-rocket"></i>
+                    <span>模型推理服务</span>
+                </a>
+                <a href="team.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>团队协作与权限</span>
+                </a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <a href="#" class="nav-link">文档</a>
+            <a href="#" class="nav-link">费用</a>
+            <a href="#" class="nav-link">工单</a>
+            <div class="nav-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">欢迎回来！ 14782580299</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 左侧边栏 - 算力资源管理二级菜单 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-title">算力资源管理</div>
+            </div>
+
+            <div class="sidebar-section">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>资源概览</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <a href="compute-apply.html" class="menu-item active">
+                    <i class="fas fa-microchip"></i>
+                    <span>算力申请</span>
+                </a>
+                <a href="compute-resources.html" class="menu-item">
+                    <i class="fas fa-server"></i>
+                    <span>我的资源</span>
+                </a>
+                <a href="compute-tasks.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>任务队列</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">资源监控</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>使用统计</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>告警配置</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 页面标题 -->
+            <div class="page-header">
+                <div class="header-title">
+                    <h2>算力申请</h2>
+                    <p>配置您的训练任务参数，系统将自动匹配最优算力资源</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-undo"></i>
+                        重置
+                    </button>
+                    <button class="btn-primary" onclick="submitApplication()">
+                        <i class="fas fa-paper-plane"></i>
+                        提交申请
+                    </button>
+                </div>
+            </div>
+
+            <!-- 申请表单 -->
+            <div class="apply-form">
+                <!-- 步骤指示器 -->
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">基础配置</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">训练策略</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">算力匹配</div>
+                    </div>
+                </div>
+
+                <!-- 步骤1: 基础配置 -->
+                <div class="form-section" id="step1">
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cube"></i> 基础模型选择</h3>
+                            <span class="required">*</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="model-selector">
+                                <div class="model-tabs">
+                                    <button class="model-tab active" data-type="public">
+                                        <i class="fas fa-globe"></i>
+                                        公共模型
+                                    </button>
+                                    <button class="model-tab" data-type="private">
+                                        <i class="fas fa-lock"></i>
+                                        私有模型
+                                    </button>
+                                </div>
+                                <div class="model-grid">
+                                    <div class="model-option selected">
+                                        <div class="model-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                            <span>Q</span>
+                                        </div>
+                                        <div class="model-info">
+                                            <h4>Qwen2.5-72B</h4>
+                                            <p>通义千问 · 72B参数</p>
+                                        </div>
+                                        <div class="model-check"><i class="fas fa-check-circle"></i></div>
+                                    </div>
+                                    <div class="model-option">
+                                        <div class="model-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                            <span>G</span>
+                                        </div>
+                                        <div class="model-info">
+                                            <h4>GLM-4-9B</h4>
+                                            <p>智谱AI · 9B参数</p>
+                                        </div>
+                                        <div class="model-check"><i class="fas fa-check-circle"></i></div>
+                                    </div>
+                                    <div class="model-option">
+                                        <div class="model-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                            <span>L</span>
+                                        </div>
+                                        <div class="model-info">
+                                            <h4>Llama-3-70B</h4>
+                                            <p>Meta · 70B参数</p>
+                                        </div>
+                                        <div class="model-check"><i class="fas fa-check-circle"></i></div>
+                                    </div>
+                                    <div class="model-option">
+                                        <div class="model-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                                            <span>B</span>
+                                        </div>
+                                        <div class="model-info">
+                                            <h4>Baichuan2-13B</h4>
+                                            <p>百川智能 · 13B参数</p>
+                                        </div>
+                                        <div class="model-check"><i class="fas fa-check-circle"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-database"></i> 数据集配置</h3>
+                            <span class="required">*</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="dataset-selector">
+                                <div class="upload-area" id="uploadArea">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </div>
+                                    <p class="upload-text">拖拽文件到此处，或 <span class="upload-link">点击上传</span></p>
+                                    <p class="upload-hint">支持格式：JSONL、Parquet、CSV（最大10GB）</p>
+                                    <input type="file" id="datasetFile" hidden accept=".jsonl,.parquet,.csv">
+                                </div>
+                                <div class="dataset-list">
+                                    <div class="dataset-item selected">
+                                        <div class="dataset-icon"><i class="fas fa-file-alt"></i></div>
+                                        <div class="dataset-info">
+                                            <h4>instruction_data_v2.jsonl</h4>
+                                            <p>2.3GB · 125,000条 · 上传于 2024-03-08</p>
+                                        </div>
+                                        <div class="dataset-meta">
+                                            <span class="token-count">≈ 45M Tokens</span>
+                                            <div class="dataset-check"><i class="fas fa-check-circle"></i></div>
+                                        </div>
+                                    </div>
+                                    <div class="dataset-item">
+                                        <div class="dataset-icon"><i class="fas fa-file-alt"></i></div>
+                                        <div class="dataset-info">
+                                            <h4>medical_qa_dataset.jsonl</h4>
+                                            <p>856MB · 32,000条 · 上传于 2024-03-05</p>
+                                        </div>
+                                        <div class="dataset-meta">
+                                            <span class="token-count">≈ 18M Tokens</span>
+                                            <div class="dataset-check"><i class="fas fa-check-circle"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-sliders-h"></i> 算力偏好</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="preference-selector">
+                                <label class="preference-option selected">
+                                    <input type="radio" name="computePreference" value="efficiency" checked>
+                                    <div class="preference-content">
+                                        <div class="preference-icon efficiency">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <div class="preference-info">
+                                            <h4>效率优先</h4>
+                                            <p>调度至低负载高性能节点</p>
+                                            <span class="preference-tag">价格标准 · 即时启动</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="preference-option">
+                                    <input type="radio" name="computePreference" value="cost">
+                                    <div class="preference-content">
+                                        <div class="preference-icon cost">
+                                            <i class="fas fa-coins"></i>
+                                        </div>
+                                        <div class="preference-info">
+                                            <h4>成本优先</h4>
+                                            <p>调度至闲置资源池</p>
+                                            <span class="preference-tag discount">价格优惠30% · 可能排队</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤2: 训练策略 -->
+                <div class="form-section hidden" id="step2">
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cogs"></i> 训练方法</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="training-method-selector">
+                                <label class="method-option selected">
+                                    <input type="radio" name="trainingMethod" value="lora" checked>
+                                    <div class="method-content">
+                                        <h4>LoRA</h4>
+                                        <p>低秩适应，训练速度快，显存占用少</p>
+                                        <span class="method-recommend">推荐</span>
+                                    </div>
+                                </label>
+                                <label class="method-option">
+                                    <input type="radio" name="trainingMethod" value="qlora">
+                                    <div class="method-content">
+                                        <h4>QLoRA</h4>
+                                        <p>4-bit量化+LoRA，极低显存占用</p>
+                                    </div>
+                                </label>
+                                <label class="method-option">
+                                    <input type="radio" name="trainingMethod" value="full">
+                                    <div class="method-content">
+                                        <h4>全参数微调</h4>
+                                        <p>完整模型训练，效果最佳，资源消耗大</p>
+                                    </div>
+                                </label>
+                                <label class="method-option">
+                                    <input type="radio" name="trainingMethod" value="prefix">
+                                    <div class="method-content">
+                                        <h4>Prefix Tuning</h4>
+                                        <p>前缀调优，冻结主模型参数</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-wrench"></i> 超参数配置</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="hyperparams-grid">
+                                <div class="param-group">
+                                    <label class="param-label">
+                                        学习率 (Learning Rate)
+                                        <i class="fas fa-question-circle" title="控制模型参数更新的步长"></i>
+                                    </label>
+                                    <div class="param-input">
+                                        <input type="number" value="0.0001" step="0.00001" class="param-value">
+                                        <select class="param-unit">
+                                            <option value="1">×1</option>
+                                            <option value="0.1">×0.1</option>
+                                            <option value="0.01">×0.01</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <label class="param-label">
+                                        批次大小 (Batch Size)
+                                        <i class="fas fa-question-circle" title="每次迭代使用的样本数"></i>
+                                    </label>
+                                    <div class="param-input">
+                                        <input type="number" value="32" min="1" max="256" class="param-value">
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <label class="param-label">
+                                        训练轮数 (Epochs)
+                                        <i class="fas fa-question-circle" title="完整遍历数据集的次数"></i>
+                                    </label>
+                                    <div class="param-input">
+                                        <input type="number" value="3" min="1" max="100" class="param-value">
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <label class="param-label">
+                                         Warmup 比例
+                                        <i class="fas fa-question-circle" title="学习率预热阶段的比例"></i>
+                                    </label>
+                                    <div class="param-input">
+                                        <input type="number" value="0.03" step="0.01" min="0" max="1" class="param-value">
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <label class="param-label">
+                                        权重衰减 (Weight Decay)
+                                        <i class="fas fa-question-circle" title="L2正则化系数"></i>
+                                    </label>
+                                    <div class="param-input">
+                                        <input type="number" value="0.01" step="0.001" class="param-value">
+                                    </div>
+                                </div>
+                                <div class="param-group">
+                                    <label class="param-label">
+                                        梯度累积步数
+                                        <i class="fas fa-question-circle" title="模拟更大batch size"></i>
+                                    </label>
+                                    <div class="param-input">
+                                        <input type="number" value="4" min="1" max="64" class="param-value">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-stop-circle"></i> 终止条件</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="termination-conditions">
+                                <div class="condition-item">
+                                    <label class="condition-toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">最大训练轮数</span>
+                                    </label>
+                                    <div class="condition-input">
+                                        <input type="number" value="3" min="1">
+                                        <span>轮</span>
+                                    </div>
+                                </div>
+                                <div class="condition-item">
+                                    <label class="condition-toggle">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">目标 Loss 值</span>
+                                    </label>
+                                    <div class="condition-input">
+                                        <input type="number" value="0.5" step="0.1" disabled>
+                                    </div>
+                                </div>
+                                <div class="condition-item">
+                                    <label class="condition-toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">早停耐心值</span>
+                                    </label>
+                                    <div class="condition-input">
+                                        <input type="number" value="5" min="1" max="20">
+                                        <span>轮无改善停止</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-magic"></i> 高级选项</h3>
+                            <button class="btn-expand" onclick="toggleAdvanced()">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="card-body" id="advancedOptions">
+                            <div class="advanced-options">
+                                <div class="option-item">
+                                    <div class="option-info">
+                                        <h4>断点续训</h4>
+                                        <p>训练中断后自动从检查点恢复</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="option-item">
+                                    <div class="option-info">
+                                        <h4>自动模型评测</h4>
+                                        <p>每N轮评估一次模型性能</p>
+                                    </div>
+                                    <div class="option-control">
+                                        <label class="switch">
+                                            <input type="checkbox">
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                        <select class="interval-select" disabled>
+                                            <option value="1">每1轮</option>
+                                            <option value="5">每5轮</option>
+                                            <option value="10" selected>每10轮</option>
+                                            <option value="50">每50轮</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="option-item">
+                                    <div class="option-info">
+                                        <h4>混合精度训练</h4>
+                                        <p>FP16/BF16 加速训练，减少显存占用</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="option-item">
+                                    <div class="option-info">
+                                        <h4>梯度检查点</h4>
+                                        <p>以计算换内存，支持更大模型训练</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤3: 算力匹配 -->
+                <div class="form-section hidden" id="step3">
+                    <div class="section-card compute-matching">
+                        <div class="card-header">
+                            <h3><i class="fas fa-calculator"></i> 算力规模估算</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="matching-summary">
+                                <div class="summary-item">
+                                    <span class="summary-label">数据集规模</span>
+                                    <span class="summary-value">45M Tokens</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">模型参数</span>
+                                    <span class="summary-value">72B</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">训练方法</span>
+                                    <span class="summary-value">LoRA</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">算力偏好</span>
+                                    <span class="summary-value">效率优先</span>
+                                </div>
+                            </div>
+
+                            <div class="compute-result">
+                                <div class="result-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <div class="result-info">
+                                    <h4>推荐算力配置</h4>
+                                    <div class="compute-scale">
+                                        <span class="scale-value">128</span>
+                                        <span class="scale-unit">mTh</span>
+                                    </div>
+                                    <p class="scale-desc">基于您的任务参数自动计算的标准算力单位</p>
+                                </div>
+                            </div>
+
+                            <div class="resource-recommendation">
+                                <h4>资源配置方案</h4>
+                                <div class="recommendation-cards">
+                                    <div class="rec-card selected">
+                                        <div class="rec-header">
+                                            <span class="rec-badge">推荐</span>
+                                            <h5>标准方案</h5>
+                                        </div>
+                                        <div class="rec-specs">
+                                            <div class="rec-spec">
+                                                <i class="fas fa-microchip"></i>
+                                                <span>8 × Ascend 910B</span>
+                                            </div>
+                                            <div class="rec-spec">
+                                                <i class="fas fa-memory"></i>
+                                                <span>512GB 显存</span>
+                                            </div>
+                                            <div class="rec-spec">
+                                                <i class="fas fa-clock"></i>
+                                                <span>预计 2.5 小时</span>
+                                            </div>
+                                        </div>
+                                        <div class="rec-price">
+                                            <span class="price-value">¥614.40</span>
+                                            <span class="price-unit">/任务</span>
+                                        </div>
+                                    </div>
+                                    <div class="rec-card">
+                                        <div class="rec-header">
+                                            <h5>增强方案</h5>
+                                        </div>
+                                        <div class="rec-specs">
+                                            <div class="rec-spec">
+                                                <i class="fas fa-microchip"></i>
+                                                <span>16 × Ascend 910B</span>
+                                            </div>
+                                            <div class="rec-spec">
+                                                <i class="fas fa-memory"></i>
+                                                <span>1TB 显存</span>
+                                            </div>
+                                            <div class="rec-spec">
+                                                <i class="fas fa-clock"></i>
+                                                <span>预计 1.2 小时</span>
+                                            </div>
+                                        </div>
+                                        <div class="rec-price">
+                                            <span class="price-value">¥1,228.80</span>
+                                            <span class="price-unit">/任务</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shopping-cart"></i> 费用确认</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="cost-breakdown">
+                                <div class="cost-item">
+                                    <span>算力费用</span>
+                                    <span>¥614.40</span>
+                                </div>
+                                <div class="cost-item">
+                                    <span>存储费用</span>
+                                    <span>¥2.30</span>
+                                </div>
+                                <div class="cost-item discount">
+                                    <span>新用户优惠</span>
+                                    <span>-¥100.00</span>
+                                </div>
+                                <div class="cost-divider"></div>
+                                <div class="cost-item total">
+                                    <span>预计总费用</span>
+                                    <span class="total-price">¥516.70</span>
+                                </div>
+                            </div>
+                            <div class="balance-info">
+                                <span>账户余额: <strong>¥2,580.00</strong></span>
+                                <span class="balance-status sufficient">余额充足</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤导航按钮 -->
+                <div class="step-navigation">
+                    <button class="btn-prev" id="btnPrev" onclick="prevStep()" disabled>
+                        <i class="fas fa-arrow-left"></i>
+                        上一步
+                    </button>
+                    <button class="btn-next" id="btnNext" onclick="nextStep()">
+                        下一步
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 右侧悬浮工具栏 -->
+    <div class="floating-toolbar">
+        <div class="tool-item">
+            <i class="fas fa-question-circle"></i>
+            <span>帮助</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-calculator"></i>
+            <span>估算</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-history"></i>
+            <span>历史</span>
+        </div>
+    </div>
+
+    <script>
+        // 步骤导航
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function updateStepIndicator() {
+            document.querySelectorAll('.step').forEach((step, index) => {
+                if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+
+            document.querySelectorAll('.form-section').forEach((section, index) => {
+                if (index + 1 === currentStep) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('btnPrev').disabled = currentStep === 1;
+            const btnNext = document.getElementById('btnNext');
+            if (currentStep === totalSteps) {
+                btnNext.innerHTML = '提交申请 <i class="fas fa-check"></i>';
+                btnNext.onclick = submitApplication;
+            } else {
+                btnNext.innerHTML = '下一步 <i class="fas fa-arrow-right"></i>';
+                btnNext.onclick = nextStep;
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateStepIndicator();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepIndicator();
+            }
+        }
+
+        // 模型选择
+        document.querySelectorAll('.model-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.model-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 模型类型切换
+        document.querySelectorAll('.model-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.model-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // 数据集选择
+        document.querySelectorAll('.dataset-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.dataset-item').forEach(i => i.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 算力偏好选择
+        document.querySelectorAll('.preference-option input').forEach(input => {
+            input.addEventListener('change', function() {
+                document.querySelectorAll('.preference-option').forEach(o => o.classList.remove('selected'));
+                this.closest('.preference-option').classList.add('selected');
+            });
+        });
+
+        // 训练方法选择
+        document.querySelectorAll('.method-option input').forEach(input => {
+            input.addEventListener('change', function() {
+                document.querySelectorAll('.method-option').forEach(o => o.classList.remove('selected'));
+                this.closest('.method-option').classList.add('selected');
+            });
+        });
+
+        // 配置方案选择
+        document.querySelectorAll('.rec-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.rec-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // 切换高级选项
+        function toggleAdvanced() {
+            const advancedBody = document.getElementById('advancedOptions');
+            const btn = document.querySelector('.btn-expand i');
+            advancedBody.classList.toggle('collapsed');
+            btn.classList.toggle('fa-chevron-down');
+            btn.classList.toggle('fa-chevron-up');
+        }
+
+        // 开关控制关联输入框
+        document.querySelectorAll('.switch input').forEach(input => {
+            input.addEventListener('change', function() {
+                const select = this.closest('.option-control')?.querySelector('select');
+                if (select) {
+                    select.disabled = !this.checked;
+                }
+                const conditionInput = this.closest('.condition-item')?.querySelector('.condition-input input');
+                if (conditionInput) {
+                    conditionInput.disabled = !this.checked;
+                }
+            });
+        });
+
+        // 终止条件开关
+        document.querySelectorAll('.condition-toggle input').forEach(input => {
+            input.addEventListener('change', function() {
+                const inputField = this.closest('.condition-item').querySelector('.condition-input input');
+                if (inputField) {
+                    inputField.disabled = !this.checked;
+                }
+            });
+        });
+
+        // 提交申请
+        function submitApplication() {
+            alert('申请已提交！系统将为您分配算力资源。');
+        }
+
+        // 重置表单
+        function resetForm() {
+            if (confirm('确定要重置所有配置吗？')) {
+                currentStep = 1;
+                updateStepIndicator();
+                // 重置其他表单状态...
+            }
+        }
+
+        // 文件上传区域
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('datasetFile');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            // 处理文件上传...
+        });
+
+        // 初始化
+        updateStepIndicator();
+    </script>
+</body>
+</html>

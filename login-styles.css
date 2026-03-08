@@ -1,0 +1,392 @@
+/* 登录页面样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1890ff;
+    --primary-hover: #40a9ff;
+    --text-primary: #262626;
+    --text-secondary: #595959;
+    --text-muted: #8c8c8c;
+    --border-color: #d9d9d9;
+    --bg-primary: #f5f5f5;
+    --bg-white: #ffffff;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    min-height: 100vh;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部栏 */
+.login-header {
+    height: 60px;
+    background: var(--bg-white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-left .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.header-left .logo i {
+    color: #00d4aa;
+    font-size: 28px;
+}
+
+.lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.lang-selector:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.lang-selector i:first-child {
+    color: var(--primary-color);
+}
+
+/* 登录容器 */
+.login-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-box {
+    display: flex;
+    background: var(--bg-white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    max-width: 900px;
+    width: 100%;
+}
+
+.login-left {
+    flex: 1;
+    padding: 48px;
+}
+
+.login-header-text {
+    margin-bottom: 32px;
+}
+
+.login-header-text h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 登录标签页 */
+.login-tabs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.login-tabs .tab {
+    padding: 8px 0;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.login-tabs .tab:hover {
+    color: var(--primary-color);
+}
+
+.login-tabs .tab.active {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.login-tabs .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+/* 登录表单 */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.input-wrapper input::placeholder {
+    color: #bfbfbf;
+}
+
+.overseas-link {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.overseas-link:hover {
+    color: var(--primary-hover);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 8px;
+}
+
+.btn-login:hover {
+    background: var(--primary-hover);
+}
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.link-register {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link-register:hover {
+    color: var(--primary-hover);
+}
+
+.divider {
+    color: var(--border-color);
+}
+
+.sub-account-link {
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.sub-account-link:hover {
+    color: var(--primary-color);
+}
+
+.link-forgot {
+    margin-left: auto;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.link-forgot:hover {
+    color: var(--primary-color);
+}
+
+/* 分隔线 */
+.login-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1px;
+    padding: 48px 0;
+}
+
+.divider-line {
+    width: 1px;
+    height: 100%;
+    background: var(--border-color);
+}
+
+/* 右侧二维码 */
+.login-right {
+    width: 320px;
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+}
+
+.qr-section {
+    text-align: center;
+}
+
+.qr-section h4 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+}
+
+.qr-code {
+    margin-bottom: 16px;
+}
+
+.qr-placeholder {
+    width: 180px;
+    height: 180px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.qr-placeholder i {
+    font-size: 80px;
+    color: var(--text-muted);
+}
+
+.qr-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* 其他登录方式 */
+.other-login {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 16px 24px;
+    background: var(--bg-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.other-label {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.qingcloud-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.qingcloud-link:hover {
+    background: rgba(24, 144, 255, 0.1);
+    color: var(--primary-color);
+}
+
+.qingcloud-link i {
+    color: #00a4ff;
+}
+
+/* 页脚 */
+.login-footer {
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.login-footer p {
+    margin-bottom: 8px;
+}
+
+.login-footer p:last-child {
+    margin-bottom: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .login-box {
+        flex-direction: column;
+    }
+
+    .login-divider {
+        display: none;
+    }
+
+    .login-right {
+        width: 100%;
+        padding: 24px 48px;
+    }
+
+    .login-left {
+        padding: 32px;
+    }
+}

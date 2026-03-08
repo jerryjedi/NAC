@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目结构 - 国信数算控制台原型</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .structure-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .structure-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+        }
+        .file-tree {
+            background: var(--bg-white);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+        .tree-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .tree-item:last-child {
+            border-bottom: none;
+        }
+        .tree-item.indent-1 { padding-left: 24px; }
+        .tree-item.indent-2 { padding-left: 48px; }
+        .file-icon {
+            width: 20px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        .file-icon.css { color: #264de4; }
+        .file-icon.html { color: #e34c26; }
+        .file-icon.md { color: #083fa1; }
+        .file-icon.folder { color: #faad14; }
+        .file-name {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 14px;
+        }
+        .file-desc {
+            margin-left: auto;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        .diagram-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .diagram-card {
+            background: var(--bg-white);
+            border-radius: 8px;
+            padding: 24px;
+        }
+        .diagram-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+        .page-box {
+            background: linear-gradient(135deg, #e6f7ff 0%, #f6ffed 100%);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .page-box h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        .page-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .page-box li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+        .page-box li::before {
+            content: '•';
+            position: absolute;
+            left: 4px;
+            color: var(--primary-color);
+        }
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+        }
+        .color-item {
+            text-align: center;
+        }
+        .color-box {
+            width: 100%;
+            height: 60px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .color-name {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .color-value {
+            font-family: monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="structure-container">
+        <h1 class="structure-title">
+            <i class="fas fa-sitemap"></i>
+            项目结构文档
+        </h1>
+
+        <div class="file-tree">
+            <h3 style="margin-bottom: 16px;">
+                <i class="fas fa-folder-open"></i>
+                文件结构
+            </h3>
+            <div class="tree-item">
+                <i class="fas fa-folder file-icon folder"></i>
+                <span class="file-name">coreshub-prototype/</span>
+                <span class="file-desc">项目根目录</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon html"></i>
+                <span class="file-name">index.html</span>
+                <span class="file-desc">控制台总览页</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon html"></i>
+                <span class="file-name">login.html</span>
+                <span class="file-desc">登录页面</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon html"></i>
+                <span class="file-name">market.html</span>
+                <span class="file-desc">算力市场</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon html"></i>
+                <span class="file-name">maas.html</span>
+                <span class="file-desc">大模型服务</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon css"></i>
+                <span class="file-name">styles.css</span>
+                <span class="file-desc">主样式文件</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon css"></i>
+                <span class="file-name">login-styles.css</span>
+                <span class="file-desc">登录页样式</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon css"></i>
+                <span class="file-name">market-styles.css</span>
+                <span class="file-desc">算力市场样式</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-code file-icon css"></i>
+                <span class="file-name">maas-styles.css</span>
+                <span class="file-desc">大模型服务样式</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-alt file-icon md"></i>
+                <span class="file-name">README.md</span>
+                <span class="file-desc">项目入口说明</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-alt file-icon md"></i>
+                <span class="file-name">CLAUDE.md</span>
+                <span class="file-desc">项目概述文档</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-alt file-icon md"></i>
+                <span class="file-name">PROJECT-DESIGN.md</span>
+                <span class="file-desc">设计规范文档</span>
+            </div>
+            <div class="tree-item indent-1">
+                <i class="fas fa-file-alt file-icon md"></i>
+                <span class="file-name">QUICK-REFERENCE.md</span>
+                <span class="file-desc">快速参考卡片</span>
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <div class="diagram-card">
+                <h3><i class="fas fa-th-large"></i> 页面架构</h3>
+                <div class="page-box">
+                    <h4>登录页 (login.html)</h4>
+                    <ul>
+                        <li>单栏居中布局</li>
+                        <li>密码/短信登录切换</li>
+                        <li>微信扫码区域</li>
+                    </ul>
+                </div>
+                <div class="page-box">
+                    <h4>控制台总览 (index.html)</h4>
+                    <ul>
+                        <li>三栏布局 (左中右)</li>
+                        <li>资源统计卡片</li>
+                        <li>用户信息中心</li>
+                    </ul>
+                </div>
+                <div class="page-box">
+                    <h4>算力市场 (market.html)</h4>
+                    <ul>
+                        <li>单栏布局</li>
+                        <li>筛选条件栏</li>
+                        <li>资源卡片列表</li>
+                    </ul>
+                </div>
+                <div class="page-box">
+                    <h4>大模型服务 (maas.html)</h4>
+                    <ul>
+                        <li>双栏布局 (左+中)</li>
+                        <li>模型筛选标签</li>
+                        <li>20+ 模型卡片</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="diagram-card">
+                <h3><i class="fas fa-palette"></i> 颜色规范</h3>
+                <div class="color-palette">
+                    <div class="color-item">
+                        <div class="color-box" style="background: #1890ff;"></div>
+                        <div class="color-name">主色</div>
+                        <div class="color-value">#1890ff</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box" style="background: #52c41a;"></div>
+                        <div class="color-name">成功</div>
+                        <div class="color-value">#52c41a</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box" style="background: #faad14;"></div>
+                        <div class="color-name">警告</div>
+                        <div class="color-value">#faad14</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box" style="background: #ff4d4f;"></div>
+                        <div class="color-name">错误</div>
+                        <div class="color-value">#ff4d4f</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box" style="background: #262626;"></div>
+                        <div class="color-name">主文字</div>
+                        <div class="color-value">#262626</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-box" style="background: #f0f2f5;"></div>
+                        <div class="color-name">背景</div>
+                        <div class="color-value">#f0f2f5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diagram-card">
+                <h3><i class="fas fa-layer-group"></i> 布局尺寸</h3>
+                <div class="page-box">
+                    <h4>固定尺寸</h4>
+                    <ul>
+                        <li>顶部导航: 56px</li>
+                        <li>左侧边栏: 220px</li>
+                        <li>右侧边栏: 320px</li>
+                        <li>卡片圆角: 8px</li>
+                        <li>按钮圆角: 4px</li>
+                    </ul>
+                </div>
+                <div class="page-box">
+                    <h4>响应式断点</h4>
+                    <ul>
+                        <li>> 1400px: 三栏布局</li>
+                        <li>1024-1400px: 隐藏右侧</li>
+                        <li>< 1024px: 隐藏左侧</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="diagram-card">
+                <h3><i class="fas fa-book"></i> 文档索引</h3>
+                <div class="page-box">
+                    <h4>设计文档</h4>
+                    <ul>
+                        <li>PROJECT-DESIGN.md</li>
+                        <li>详细设计规范</li>
+                        <li>组件说明</li>
+                    </ul>
+                </div>
+                <div class="page-box">
+                    <h4>快速参考</h4>
+                    <ul>
+                        <li>QUICK-REFERENCE.md</li>
+                        <li>类名速查</li>
+                        <li>图标速查</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

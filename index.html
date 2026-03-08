@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>算力资源管理 - 国信数算控制台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 顶部导航栏样式调整 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .nav-item i {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>国信数算</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-server"></i>
+                    <span>算力资源管理</span>
+                </a>
+                <a href="training.html" class="nav-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>模型训练</span>
+                </a>
+                <a href="repository.html" class="nav-item">
+                    <i class="fas fa-cube"></i>
+                    <span>模型仓库管理</span>
+                </a>
+                <a href="inference.html" class="nav-item">
+                    <i class="fas fa-rocket"></i>
+                    <span>模型推理服务</span>
+                </a>
+                <a href="app-store.html" class="nav-item">
+                    <i class="fas fa-store"></i>
+                    <span>应用商店</span>
+                </a>
+                <a href="team.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>团队协作与权限</span>
+                </a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <a href="#" class="nav-link">文档</a>
+            <a href="#" class="nav-link">费用</a>
+            <a href="#" class="nav-link">工单</a>
+            <div class="nav-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">欢迎回来！</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 左侧边栏 - 算力资源管理二级菜单 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-title">算力资源管理</div>
+            </div>
+
+            <div class="sidebar-section">
+                <a href="index.html" class="menu-item active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>资源概览</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <a href="compute-apply.html" class="menu-item">
+                    <i class="fas fa-microchip"></i>
+                    <span>算力申请</span>
+                </a>
+                <a href="compute-tasks.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>任务队列</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">资源监控</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>使用统计</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>告警配置</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 公告栏 -->
+            <div class="announcement">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>公告：严禁挖矿，发现后自动删除相关实例，自行承担法律责任。</span>
+                <i class="fas fa-times close-btn"></i>
+            </div>
+
+            <!-- 仪表盘网格 -->
+            <div class="dashboard-grid">
+                <!-- 资源概览卡片 -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h4>资源概览</h4>
+                    </div>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">运行中实例</span>
+                            <span class="stat-value">3</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">排队任务</span>
+                            <span class="stat-value">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">已完成任务</span>
+                            <span class="stat-value">12</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 算力使用卡片 -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h4>算力使用</h4>
+                    </div>
+                    <div class="simple-stat">
+                        <span class="stat-label">本月消耗 (mTh)</span>
+                        <span class="stat-value">2,456</span>
+                    </div>
+                    <div class="usage-trend">
+                        <span class="trend-up"><i class="fas fa-arrow-up"></i> 23% 较上月</span>
+                    </div>
+                </div>
+
+                <!-- 费用概览卡片 -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h4>费用概览</h4>
+                    </div>
+                    <div class="simple-stat">
+                        <span class="stat-label">本月费用</span>
+                        <span class="stat-value">¥3,280</span>
+                    </div>
+                    <div class="usage-trend">
+                        <span class="trend-down"><i class="fas fa-arrow-down"></i> 15% 较上月</span>
+                    </div>
+                </div>
+
+                <!-- 资源配额卡片 -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h4>资源配额</h4>
+                    </div>
+                    <div class="quota-list">
+                        <div class="quota-item">
+                            <span class="quota-name">GPU 配额</span>
+                            <div class="quota-bar">
+                                <div class="quota-fill" style="width: 60%"></div>
+                            </div>
+                            <span class="quota-value">12/20</span>
+                        </div>
+                        <div class="quota-item">
+                            <span class="quota-name">存储配额</span>
+                            <div class="quota-bar">
+                                <div class="quota-fill" style="width: 35%"></div>
+                            </div>
+                            <span class="quota-value">350GB/1TB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 右侧悬浮工具栏 -->
+    <div class="floating-toolbar">
+        <div class="tool-item">
+            <i class="fas fa-question-circle"></i>
+            <span>帮助</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-comments"></i>
+            <span>咨询</span>
+        </div>
+        <div class="tool-item">
+            <i class="fas fa-comment-dots"></i>
+            <span>反馈</span>
+        </div>
+    </div>
+
+    <style>
+        .usage-trend {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .trend-up {
+            color: var(--success-color);
+        }
+
+        .trend-down {
+            color: var(--error-color);
+        }
+
+        .quota-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quota-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quota-name {
+            width: 80px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .quota-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quota-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .quota-value {
+            width: 80px;
+            text-align: right;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+    </style>
+
+    <script>
+        // 关闭公告
+        document.querySelector('.announcement .close-btn').addEventListener('click', function() {
+            document.querySelector('.announcement').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
