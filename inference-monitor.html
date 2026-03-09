@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务监控 - 模型推理服务 - 国信数算控制台</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 页面布局样式 */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 监控概览卡片 */
+        .monitor-overview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .overview-card {
+            background: var(--bg-white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .overview-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .overview-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .overview-icon.blue {
+            background: rgba(24, 144, 255, 0.1);
+            color: var(--primary-color);
+        }
+
+        .overview-icon.green {
+            background: rgba(82, 196, 26, 0.1);
+            color: var(--success-color);
+        }
+
+        .overview-icon.orange {
+            background: rgba(250, 173, 20, 0.1);
+            color: var(--warning-color);
+        }
+
+        .overview-icon.red {
+            background: rgba(255, 77, 79, 0.1);
+            color: var(--error-color);
+        }
+
+        .overview-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .overview-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .overview-trend {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .overview-trend.up {
+            color: var(--success-color);
+        }
+
+        .overview-trend.down {
+            color: var(--error-color);
+        }
+
+        /* 服务列表 */
+        .service-list-card {
+            background: var(--bg-white);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .service-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .service-list-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-tab {
+            padding: 6px 12px;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .filter-tab:hover {
+            color: var(--primary-color);
+            background: rgba(24, 144, 255, 0.05);
+        }
+
+        .filter-tab.active {
+            color: var(--primary-color);
+            background: rgba(24, 144, 255, 0.1);
+            font-weight: 500;
+        }
+
+        /* 服务项 */
+        .service-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .service-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(24, 144, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .service-name h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .service-name p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .service-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-badge.running {
+            background: rgba(82, 196, 26, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-badge.running::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--success-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-icon:hover {
+            color: var(--primary-color);
+            background: rgba(24, 144, 255, 0.1);
+        }
+
+        /* 指标网格 */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .metric-item {
+            background: var(--bg-primary);
+            border-radius: 6px;
+            padding: 12px 16px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .metric-unit {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: 4px;
+        }
+
+        /* 图表区域 */
+        .chart-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+        }
+
+        .chart-card {
+            background: var(--bg-primary);
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.blue {
+            background: var(--primary-color);
+        }
+
+        .legend-dot.green {
+            background: var(--success-color);
+        }
+
+        .chart-placeholder {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(24, 144, 255, 0.1) 0%, transparent 100%);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 模拟图表线条 */
+        .chart-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+        }
+
+        .chart-line svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 日志区域 */
+        .log-section {
+            margin-top: 16px;
+            background: #1e1e1e;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #d4d4d4;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .log-line {
+            margin-bottom: 4px;
+        }
+
+        .log-time {
+            color: #858585;
+        }
+
+        .log-info {
+            color: #4fc1ff;
+        }
+
+        .log-success {
+            color: #89d185;
+        }
+
+        .log-warning {
+            color: #cca700;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>国信数算</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-server"></i>
+                    <span>算力资源管理</span>
+                </a>
+                <a href="training.html" class="nav-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>模型训练</span>
+                </a>
+                <a href="repository.html" class="nav-item">
+                    <i class="fas fa-cube"></i>
+                    <span>模型仓库管理</span>
+                </a>
+                <a href="inference.html" class="nav-item active">
+                    <i class="fas fa-rocket"></i>
+                    <span>模型推理服务</span>
+                </a>
+                <a href="app-store.html" class="nav-item">
+                    <i class="fas fa-store"></i>
+                    <span>应用商店</span>
+                </a>
+                <a href="team.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>团队协作与权限</span>
+                </a>
+            </nav>
+        </div>
+        <div class="header-right">
+            <a href="#" class="nav-link">文档</a>
+            <a href="#" class="nav-link">费用</a>
+            <a href="#" class="nav-link">工单</a>
+            <div class="nav-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">欢迎回来！</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-title">模型推理服务</div>
+            </div>
+            <div class="sidebar-section">
+                <a href="inference.html" class="menu-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>服务概览</span>
+                </a>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-label">服务管理</div>
+                <a href="inference-services.html" class="menu-item">
+                    <i class="fas fa-rocket"></i>
+                    <span>推理服务</span>
+                </a>
+                <a href="inference-api.html" class="menu-item">
+                    <i class="fas fa-key"></i>
+                    <span>API 管理</span>
+                </a>
+                <a href="inference-monitor.html" class="menu-item active">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>服务监控</span>
+                </a>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-label">体验中心</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-comments"></i>
+                    <span>在线体验</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <div class="page-header">
+                <div class="header-title">
+                    <h2>服务监控</h2>
+                    <p>实时监控推理服务的运行状态和性能指标</p>
+                </div>
+            </div>
+
+            <!-- 监控概览 -->
+            <div class="monitor-overview">
+                <div class="overview-card">
+                    <div class="overview-card-header">
+                        <div class="overview-icon blue">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="overview-title">在线服务</div>
+                    </div>
+                    <div class="overview-value">5</div>
+                    <div class="overview-trend up">
+                        <i class="fas fa-arrow-up"></i> 较昨日 +2
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-card-header">
+                        <div class="overview-icon green">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="overview-title">总QPS</div>
+                    </div>
+                    <div class="overview-value">1,234</div>
+                    <div class="overview-trend up">
+                        <i class="fas fa-arrow-up"></i> 较昨日 +15%
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-card-header">
+                        <div class="overview-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="overview-title">平均延迟</div>
+                    </div>
+                    <div class="overview-value">45<span class="metric-unit">ms</span></div>
+                    <div class="overview-trend down">
+                        <i class="fas fa-arrow-down"></i> 较昨日 -5ms
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-card-header">
+                        <div class="overview-icon red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="overview-title">错误率</div>
+                    </div>
+                    <div class="overview-value">0.12<span class="metric-unit">%</span></div>
+                    <div class="overview-trend up">
+                        <i class="fas fa-arrow-up"></i> 较昨日 +0.02%
+                    </div>
+                </div>
+            </div>
+
+            <!-- 服务列表 -->
+            <div class="service-list-card">
+                <div class="service-list-header">
+                    <h3><i class="fas fa-list"></i> 推理服务列表</h3>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active">全部</button>
+                        <button class="filter-tab">运行中</button>
+                        <button class="filter-tab">异常</button>
+                    </div>
+                </div>
+
+                <!-- 服务项1 -->
+                <div class="service-item">
+                    <div class="service-item-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="service-name">
+                                <h4>Qwen2.5-72B-生产环境</h4>
+                                <p>ID: svc-20240308-001 · Qwen2.5-72B-微调版</p>
+                            </div>
+                        </div>
+                        <div class="service-status">
+                            <span class="status-badge running">运行中</span>
+                            <button class="btn-icon"><i class="fas fa-expand-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-label">QPS</div>
+                            <div class="metric-value">1,234</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">平均延迟</div>
+                            <div class="metric-value">45<span class="metric-unit">ms</span></div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">成功率</div>
+                            <div class="metric-value">99.9<span class="metric-unit">%</span></div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">实例数</div>
+                            <div class="metric-value">2</div>
+                        </div>
+                    </div>
+                    <div class="chart-section">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">QPS趋势</div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-dot blue"></div>
+                                        <span>当前</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-dot green"></div>
+                                        <span>昨日</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder">
+                                <svg class="chart-line" viewBox="0 0 400 100" preserveAspectRatio="none">
+                                    <path d="M0,80 Q50,70 100,60 T200,40 T300,30 T400,35" fill="none" stroke="#1890ff" stroke-width="2"/>
+                                    <path d="M0,85 Q50,75 100,70 T200,55 T300,50 T400,55" fill="none" stroke="#52c41a" stroke-width="2" stroke-dasharray="4,4"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">延迟分布</div>
+                            </div>
+                            <div class="chart-placeholder" style="display: flex; align-items: flex-end; padding: 20px; gap: 8px;">
+                                <div style="flex: 1; height: 40%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 60%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 80%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 50%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 30%; background: var(--border-color); border-radius: 2px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="log-section">
+                        <div class="log-line"><span class="log-time">10:30:25</span> [<span class="log-info">INFO</span>] 服务健康检查通过</div>
+                        <div class="log-line"><span class="log-time">10:30:20</span> [<span class="log-success">SUCCESS</span>] 请求处理完成，耗时 42ms</div>
+                        <div class="log-line"><span class="log-time">10:30:15</span> [<span class="log-info">INFO</span>] 收到新请求，批量大小: 1</div>
+                        <div class="log-line"><span class="log-time">10:30:10</span> [<span class="log-success">SUCCESS</span>] 模型推理完成，生成 tokens: 156</div>
+                    </div>
+                </div>
+
+                <!-- 服务项2 -->
+                <div class="service-item">
+                    <div class="service-item-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="service-name">
+                                <h4>GLM-4-医疗助手</h4>
+                                <p>ID: svc-20240308-002 · GLM-4-医疗助手</p>
+                            </div>
+                        </div>
+                        <div class="service-status">
+                            <span class="status-badge running">运行中</span>
+                            <button class="btn-icon"><i class="fas fa-expand-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-label">QPS</div>
+                            <div class="metric-value">856</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">平均延迟</div>
+                            <div class="metric-value">32<span class="metric-unit">ms</span></div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">成功率</div>
+                            <div class="metric-value">99.8<span class="metric-unit">%</span></div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">实例数</div>
+                            <div class="metric-value">1</div>
+                        </div>
+                    </div>
+                    <div class="chart-section">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">QPS趋势</div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-dot blue"></div>
+                                        <span>当前</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-dot green"></div>
+                                        <span>昨日</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder">
+                                <svg class="chart-line" viewBox="0 0 400 100" preserveAspectRatio="none">
+                                    <path d="M0,70 Q50,65 100,55 T200,45 T300,40 T400,42" fill="none" stroke="#1890ff" stroke-width="2"/>
+                                    <path d="M0,75 Q50,70 100,65 T200,55 T300,50 T400,52" fill="none" stroke="#52c41a" stroke-width="2" stroke-dasharray="4,4"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">延迟分布</div>
+                            </div>
+                            <div class="chart-placeholder" style="display: flex; align-items: flex-end; padding: 20px; gap: 8px;">
+                                <div style="flex: 1; height: 30%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 50%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 70%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 40%; background: var(--primary-color); border-radius: 2px;"></div>
+                                <div style="flex: 1; height: 20%; background: var(--border-color); border-radius: 2px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 筛选标签切换
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
